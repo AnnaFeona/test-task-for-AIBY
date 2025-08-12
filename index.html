@@ -2,10 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
+    <!-- <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, user-scalable=n2, viewport-fit=cover"
-    />
+    /> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./style.css" />
     <title>AIBY-test-task</title>
   </head>
@@ -69,6 +70,44 @@
             data-i18n="Magic Avatars <br>With 20% Off"
           ></div>
         </div>
+      </section>
+
+      <section class="select-period">
+        <div class="select__item">
+          <div class="select__item__badge__border">
+            <div class="select__item__badge" data-i18n="BEST OFFER"></div>
+          </div>
+          <div class="select__item__container yearly">
+            <div class="select__item__description">
+              <p class="select__item__title" data-i18n="YEARLY ACCESS"></p>
+              <p
+                class="select__item__hint yearly"
+                data-i18n="Just {{price}} per year"
+                id="perYear"
+              ></p>
+            </div>
+            <div
+              class="select__item__price"
+              data-i18n="{{price}} <br>per week"
+              id="yearly"
+            ></div>
+          </div>
+        </div>
+
+        <div class="select__item active">
+          <div class="select__item__container weekly">
+            <div class="select__item__description">
+              <p class="select__item__title" data-i18n="WEEKLY ACCESS"></p>
+            </div>
+            <div
+              class="select__item__price"
+              data-i18n="{{price}} <br>per week"
+              id="weekly"
+            ></div>
+          </div>
+        </div>
+
+        <button class="continue-btn" data-i18n="Continue"></button>
       </section>
     </main>
 

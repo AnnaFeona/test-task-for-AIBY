@@ -4,7 +4,6 @@
   box-sizing: border-box;
   font-family: -apple-system, SF Pro Display, SF Pro Text, -system-ui,
     sans-serif;
-  transition: 0.3s;
 }
 
 body {
@@ -21,17 +20,14 @@ body {
 
   gap: 4vh;
   padding-bottom: 8px;
-  padding-top: env(safe-area-inset-top);
-  padding-top: constant(safe-area-inset-top);
 
   position: relative;
-  overflow: hidden;
+  /* overflow: hidden; */
 
   background: url("./assets/img/bg.png") no-repeat;
   background-size: cover;
   background-position: top;
   color: white;
-
 }
 
 .close-btn {
@@ -63,7 +59,6 @@ body {
 .title.fr {
   font-size: 36px;
 }
-
 
 .cards {
   display: flex;
@@ -118,9 +113,174 @@ body {
   font-size: 9px;
 }
 
-.plans {
+.select-period {
   margin-top: 10px;
   gap: 8px;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+}
+
+.select__item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 56px;
+
+  box-sizing: content-box;
+
+  border-radius: 28px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.select__item.active {
+  border: 1px solid white;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.select__item__badge__border {
+  position: absolute;
+  display: flex;
+  top: -20%;
+  right: 25px;
+  background: linear-gradient(270deg, #00b5ff 0%, #632af7 53.01%, #ff96f4 100%);
+  border-radius: 12px;
+  height: 20px;
+  width: 120px;
+  z-index: 30;
+
+  box-sizing: content-box;
+}
+
+.select__item__badge__border::before {
+  position: absolute;
+  content: "";
+  width: 128px;
+  height: 1px;
+  background: linear-gradient(
+    30deg,
+    rgba(253, 148, 244, 0),
+    rgba(253, 148, 244, 1)
+  );
+  left: -128px;
+  top: 11px;
+}
+
+.select__item__badge__border::after {
+  position: absolute;
+  content: url(./assets/img/badge-border_right.svg);
+  width: 25px;
+  height: 28px;
+
+  right: -24px;
+  top: 10px;
+}
+
+.select__item__badge {
+  z-index: 10;
+  text-align: center;
+  background: linear-gradient(90deg, #bc1fef 0%, #0035ff 100%);
+  height: 17px;
+  width: 117px;
+  border-radius: 10px;
+  position: absolute;
+  top: 1.5px;
+  left: 1.5px;
+
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 700;
+  font-family: "Roboto", sans-serif;
+
+  box-sizing: content-box;
+}
+
+.select__item.active .select__item__badge__border::before,
+.select__item.active .select__item__badge__border::after,
+.select__item.active .select__item__badge,
+.select__item.active .select__item__badge__border {
+  background: none;
+}
+
+.select__item.active .select__item__badge {
+  color: rgba(20, 17, 49, 1);
+  background: white;
+}
+
+.select__item__badge.de,
+.select__item__badge.fr {
+  font-size: 10px;
+}
+
+.select__item__badge.es,
+.select__item__badge.pt {
+  font-size: 12px;
+}
+
+.select__item__container {
+  width: 100%;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 70px;
+  gap: 20px;
+
+  padding: 0 24px;
+}
+
+.select__item__title {
+  font-family: SF Pro Display, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 100%;
+}
+
+.select__item__title.fr {
+  font-size: 14px;
+}
+
+.select__item__title.de {
+  font-size: 12px;
+}
+
+.select__item__hint,
+.select__item__price {
+  font-family: SF Pro Display, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+.select__item__hint.de,
+.select__item__price.de,
+.select__item__hint.es,
+.select__item__price.es,
+.select__item__hint.fr,
+.select__item__hint.pt,
+.select__item__price.pt {
+  font-size: 13px;
+}
+
+.select__item__price.fr {
+  font-size: 12px;
+}
+
+.continue-btn {
+  text-align: center;
+  width: 100%;
+  height: 56px;
+  border-radius: 28px;
+  border: none;
+  background-color: white;
+  color: rgba(7, 11, 51, 1);
+  padding: auto;
+
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 24px;
+
+  margin-top: 8px;
 }
 
 .footer {
@@ -148,7 +308,7 @@ body {
 }
 
 .footer__link.de,
-.footer__link.fr{
+.footer__link.fr {
   font-size: 10px;
 }
 
@@ -170,9 +330,16 @@ body {
   }
 }
 
-/*  iPhone 13 */
 @media screen and (min-width: 375px) and (max-width: 391px) and (min-height: 812px) {
   body {
     padding-bottom: 4vh;
+  }
+}
+
+@media (orientation: landscape) {
+  body {
+    overflow: scroll;
+    min-height: 100vh;
+    height: auto;
   }
 }
