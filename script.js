@@ -7,6 +7,11 @@ const PRICE = {
   perYear: "$39.99",
 };
 
+const CONTINUE_LINK = {
+  year: "https://apple.com/",
+  week: "https://google.com/",
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   switchLocale();
   togglePnan();
@@ -61,7 +66,6 @@ async function switchLocale() {
 
 function togglePnan() {
   const plans = document.querySelectorAll(".select__item");
-  console.log(plans);
 
   function toggleItem() {
     if (this.classList.contains("active")) {
@@ -78,4 +82,20 @@ function togglePnan() {
   plans.forEach((item) => {
     item.addEventListener("click", toggleItem, true);
   });
+}
+
+function handleContinue() {
+  const selectedPlan = document.querySelector(".select__item.active");
+
+  if (!selectedPlan || !selectedPlan.id) {
+    return;
+  }
+
+  const key = selectedPlan.id;
+
+  if (!CONTINUE_LINK[key]) {
+    return;
+  }
+
+  window.location.href = CONTINUE_LINK[key];
 }

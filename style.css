@@ -282,6 +282,22 @@ body {
 
   margin-top: 8px;
 }
+.continue-btn a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  line-height: 56px;
+  text-decoration: none;
+  border-radius: 28px;
+}
+
+.continue-btn a:hover,
+.continue-btn a:active,
+.continue-btn a:visited {
+  color: inherit;
+  text-decoration: none;
+}
 
 .footer {
   display: flex;
